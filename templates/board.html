@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>留言板</title></head>
+<body>
+    <h1>留言板</h1>
+    <form action="/add" method="post">
+        <input name="content" placeholder="写点什么...">
+        <button type="submit">留言</button>
+    </form>
+    <hr>
+    {% for msg in messages %}
+        <p>{{msg.id}}.{{msg.content}}.{{msg.time}}<a href="/delete/{{msg.id}}">删除</a></p>
+    {% endfor %}
+</body>
+</html>
